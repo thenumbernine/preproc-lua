@@ -1657,7 +1657,7 @@ print(('+'):rep(#self.includeStack+1)..' #include '..fn)
 		return string.trim(l)
 	end)
 	-- remove empty lines
-	lines = lines:filter(function(l)
+	lines = lines:filteri(function(l)
 		return l ~= ''
 	end)
 

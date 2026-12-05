@@ -880,7 +880,7 @@ assert(op == '+' or op == '-' or op == '!' or op == '~')
 		elseif op == '!' then
 			result = a == 0 and 1 or 0
 		elseif op == '~' then
-			result = bit.bnot(a)
+			result = ~a
 		else
 			error'here'
 		end
@@ -954,9 +954,9 @@ assert(op == '>>' or op == '<<')
 		local b = castnumber(r.stack[-2].token)
 		local result
 		if op == '>>' then
-			result = bit.rshift(a, b)
+			result = a >> b
 		elseif op == '<<' then
-			result = bit.lshift(a, b)
+			result = a << b
 		else
 			error'here'
 		end
@@ -1026,10 +1026,8 @@ local top = #r.stack
 assert.ge(#r.stack, 4)
 assert.eq(r.stack[-3].token, '&')
 		r:replaceStack(-4, -2, tostring(
-			bit.band(
-				castnumber(r.stack[-4].token),
-				castnumber(r.stack[-2].token)
-			)
+			castnumber(r.stack[-4].token)
+			& castnumber(r.stack[-2].token)
 		))
 	end
 assert.len(r.stack, top+1)
@@ -1044,10 +1042,8 @@ local top = #r.stack
 assert.ge(#r.stack, 4)
 assert.eq(r.stack[-3].token, '^')
 		r:replaceStack(-4, -2, tostring(
-			bit.bxor(
-				castnumber(r.stack[-4].token),
-				castnumber(r.stack[-2].token)
-			)
+			castnumber(r.stack[-4].token)
+			~ castnumber(r.stack[-2].token)
 		))
 	end
 assert.len(r.stack, top+1)
@@ -1062,10 +1058,8 @@ local top = #r.stack
 assert.ge(#r.stack, 4)
 assert.eq(r.stack[-3].token, '|')
 		r:replaceStack(-4, -2, tostring(
-			bit.bor(
-				castnumber(r.stack[-4].token),
-				castnumber(r.stack[-2].token)
-			)
+			castnumber(r.stack[-4].token)
+			| castnumber(r.stack[-2].token)
 		))
 	end
 assert.len(r.stack, top+1)
